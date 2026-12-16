@@ -1,0 +1,39 @@
+# Icarus Verilog
+*.vvp
+*.vcd
+*.fst
+*.lxt
+*.lxt2
+build/
+
+# Vivado / Xilinx
+*.jou
+*.log
+*.str
+*.pb
+*.wdb
+*.wcfg
+*.dcp
+*.bit
+*.ltx
+.Xil/
+*.cache/
+*.gen/
+*.hw/
+*.ip_user_files/
+*.runs/
+*.sim/
+*.tmp/
+webtalk*
+vivado*.backup.jou
+vivado*.backup.log
+*.xpr
+*.xpr.user
+
+# OS and editors
+.DS_Store
+Thumbs.db
+*~
+*.swp
+*.swo
+.vscode/

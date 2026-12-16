@@ -1,0 +1,7 @@
+# Keep Verilog and lesson text as LF so a Windows checkout
+# does not rewrite every line and bury the real diff.
+* text=auto eol=lf
+*.v   text eol=lf
+*.md  text eol=lf
+*.sh  text eol=lf
+Makefile text eol=lf
