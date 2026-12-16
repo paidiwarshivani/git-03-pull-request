@@ -3,7 +3,8 @@
 // 8 x 32-bit register file, two read ports, one write port.
 //
 // Contract:
-// - Synchronous, active-high reset clears every register to 0.
+// - Synchronous, active-high reset clears register 0 to 0 and
+//   registers 1-7 to RESET_VALUE (default 0).
 // - A write is stored on the rising edge of clk when we is 1
 //   and waddr is not 0.
 // - Register 0 is hardwired to 0. Writes to it are ignored.
@@ -15,7 +16,9 @@
 // This block is the design under review in git-03-pull-request.
 // The prepared branches change this file on purpose.
 
-module regfile (
+module regfile #(
+    parameter RESET_VALUE = 32'h0000_0000
+) (
     input  wire        clk,
     input  wire        rst,
     input  wire        we,
@@ -32,8 +35,9 @@ module regfile (
 
     always @(posedge clk) begin
         if (rst) begin
-            for (i = 0; i < 8; i = i + 1)
-                regs[i] <= 32'h0000_0000;
+            regs[0] <= 32'h0000_0000;
+            for (i = 1; i < 8; i = i + 1)
+                regs[i] <= RESET_VALUE;
         end else if (we && (waddr != 3'd0)) begin
             regs[waddr] <= wdata;
         end
