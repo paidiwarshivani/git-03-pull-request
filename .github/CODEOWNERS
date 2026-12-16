@@ -1,0 +1,44 @@
+# CODEOWNERS
+#
+# GitHub uses this file to request a review when a pull request
+# changes a matching path. It is a review routing list, not a
+# list of people who are allowed to push.
+#
+# Where GitHub looks, on the pull request's base branch:
+#   1. .github/CODEOWNERS
+#   2. /CODEOWNERS
+#   3. /docs/CODEOWNERS
+# If more than one of those files exists, GitHub uses the first
+# one it finds and ignores the others. This repository keeps the
+# file here, in .github/.
+#
+# Syntax: one pattern, then one or more owners, on the SAME line.
+#   pattern    @username    @org/team-name
+# Owners need write access to the repository. A later matching
+# line wins over an earlier one. Put the broad rule first and
+# the specific rules after it.
+#
+# These gitignore tricks do not work in CODEOWNERS:
+#   \ before a #,  a ! negation,  and [ ] character ranges.
+# A bad line is skipped. The rest of the file still applies.
+#
+# On this course repo the owner is the same person on every line
+# so you can read the shape of a real file. A chip team would
+# put the block owner on /rtl/ and a verification owner on /tb/.
+# Two owners of the same pattern share one line:
+#   /rtl/    @paidiwarshivani @teammate
+#
+# You cannot approve your own pull request. If you are the only
+# code owner and you open the pull request, GitHub does not add
+# you as a reviewer. That is expected on a solo practice repo.
+
+# Default owner for every file this repository contains.
+*                      @paidiwarshivani
+
+# Design and the bench that checks it.
+/rtl/                  @paidiwarshivani
+/tb/                   @paidiwarshivani
+
+# Review process: templates, this file, and the team rules.
+/.github/              @paidiwarshivani
+/CONTRIBUTING.md       @paidiwarshivani
