@@ -34,7 +34,7 @@ module regfile (
         if (rst) begin
             for (i = 0; i < 8; i = i + 1)
                 regs[i] <= 32'h0000_0000;
-        end else if (we && (waddr != 3'd0)) begin
+        end else if (!we && (waddr != 3'd0)) begin
             regs[waddr] <= wdata;
         end
     end
