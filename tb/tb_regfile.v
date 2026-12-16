@@ -126,6 +126,49 @@ module tb_regfile;
         #1;
         check(rdata_b, 32'h7777_7777, "write: r7 stores 0x77777777");
 
+        // Same-cycle forwarding: the new data is visible before the edge.
+        @(negedge clk);
+        we      = 1'b1;
+        waddr   = 3'd1;
+        wdata   = 32'hAAAA_BBBB;
+        raddr_a = 3'd1;
+        #1;
+        check(rdata_a, 32'hAAAA_BBBB, "forward: r1 shows wdata before the clock");
+        @(posedge clk);
+        #1;
+        we = 1'b0;
+        #1;
+        check(rdata_a, 32'hAAAA_BBBB, "forward: r1 keeps wdata after the clock");
+
+        @(negedge clk);
+        we    = 1'b0;
+        waddr = 3'd1;
+        wdata = 32'h0101_0101;
+        #1;
+        check(rdata_a, 32'hAAAA_BBBB, "forward: we low leaves the stored r1");
+
+        @(negedge clk);
+        we      = 1'b1;
+        waddr   = 3'd2;
+        wdata   = 32'h5555_5555;
+        raddr_a = 3'd1;
+        raddr_b = 3'd2;
+        #1;
+        check(rdata_a, 32'hAAAA_BBBB, "forward: a write to r2 does not change r1");
+        check(rdata_b, 32'h5555_5555, "forward: port B shows the r2 write");
+        @(posedge clk);
+        #1;
+        we = 1'b0;
+
+        @(negedge clk);
+        we      = 1'b1;
+        waddr   = 3'd0;
+        wdata   = 32'hFFFF_FFFF;
+        raddr_a = 3'd0;
+        #1;
+        check(rdata_a, 32'h0000_0000, "forward: r0 stays 0 while we is 1");
+        we = 1'b0;
+
         if (errors == 0) begin
             $display("All checks passed.");
             $finish;
