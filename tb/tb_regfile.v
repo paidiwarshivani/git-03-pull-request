@@ -18,7 +18,9 @@ module tb_regfile;
 
     integer errors;
 
-    regfile dut (
+    localparam [31:0] RESET_VALUE = 32'h0000_00A5;
+
+    regfile #(.RESET_VALUE(RESET_VALUE)) dut (
         .clk     (clk),
         .rst     (rst),
         .we      (we),
@@ -89,7 +91,7 @@ module tb_regfile;
         raddr_b = 3'd7;
         #1;
         check(rdata_a, 32'h0000_0000, "reset: port A reads r0 as 0");
-        check(rdata_b, 32'h0000_0000, "reset: port B reads r7 as 0");
+        check(rdata_b, RESET_VALUE, "reset: port B reads r7 as RESET_VALUE");
 
         write_reg(3'd1, 32'h1111_1111, 1'b1);
         raddr_a = 3'd1;
@@ -119,7 +121,7 @@ module tb_regfile;
         apply_reset();
         raddr_a = 3'd1;
         #1;
-        check(rdata_a, 32'h0000_0000, "reset again: r1 is 0");
+        check(rdata_a, RESET_VALUE, "reset again: r1 is RESET_VALUE");
 
         write_reg(3'd7, 32'h7777_7777, 1'b1);
         raddr_b = 3'd7;
