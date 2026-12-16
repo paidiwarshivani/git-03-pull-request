@@ -8,8 +8,9 @@
 //   and waddr is not 0.
 // - Register 0 is hardwired to 0. Writes to it are ignored.
 //   Both read ports return 0 when the address is 0.
-// - Reads are combinational. A write is visible after the
-//   rising edge that stores it. There is no same-cycle bypass.
+// - Reads are combinational. While we is 1 and waddr is not 0,
+//   a read of waddr returns wdata in that same cycle (write
+//   forwarding). Register 0 is never forwarded.
 // - Reset wins over a write in the same cycle.
 //
 // This block is the design under review in git-03-pull-request.
@@ -39,7 +40,13 @@ module regfile (
         end
     end
 
-    assign rdata_a = (raddr_a == 3'd0) ? 32'h0000_0000 : regs[raddr_a];
-    assign rdata_b = (raddr_b == 3'd0) ? 32'h0000_0000 : regs[raddr_b];
+    wire write_hits = we && (waddr != 3'd0);
+
+    assign rdata_a = (raddr_a == 3'd0) ? 32'h0000_0000 :
+                     (write_hits && (raddr_a == waddr)) ? wdata :
+                     regs[raddr_a];
+    assign rdata_b = (raddr_b == 3'd0) ? 32'h0000_0000 :
+                     (write_hits && (raddr_b == waddr)) ? wdata :
+                     regs[raddr_b];
 
 endmodule
