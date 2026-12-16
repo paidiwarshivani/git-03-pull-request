@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Contributing guide
+    url: https://github.com/paidiwarshivani/git-03-pull-request/blob/main/CONTRIBUTING.md
+    about: Branch names, commit messages, pull request size, and the RTL review checklist.
